@@ -1,55 +1,62 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<!-- Legal pages exist to be linked from the App Store record, not to be
-     found by search: the published copies have carried this since the
-     first version and a regenerated page must not quietly drop it. -->
 <meta name="robots" content="noindex, nofollow">
-<title>Burnrate — Support and Legal</title><style>
-:root{--bg:#fbfaf6;--fg:#1d2a20;--mut:#5d6b60;--line:#dfe3d8;--acc:#2f6b3f}
-@media(prefers-color-scheme:dark){:root{--bg:#12160f;--fg:#e6eadd;--mut:#9aa694;--line:#2a3226;--acc:#8fc79a}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);
- font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-.wrap{max-width:44rem;margin:0 auto;padding:2.5rem 1.25rem 5rem}
-header{border-bottom:1px solid var(--line);padding-bottom:1.25rem;margin-bottom:2rem}
-h1{font-size:1.75rem;margin:0 0 .25rem}
-h2{font-size:1.15rem;margin:2.25rem 0 .5rem}
-h3{font-size:1rem;margin:1.5rem 0 .35rem}
-.sub{color:var(--mut);margin:0}
-nav a{color:var(--acc);margin-right:1.25rem;text-decoration:none}
-nav a:hover{text-decoration:underline}
-a{color:var(--acc)}
-dt{font-weight:600;margin-top:1.25rem}
-dd{margin:.35rem 0 0;color:var(--mut)}
-code{background:rgba(127,127,127,.14);padding:.1em .35em;border-radius:.25rem}
-table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}
-td,th{border:1px solid var(--line);padding:.4rem .6rem;text-align:left}
-footer{margin-top:4rem;padding-top:1.25rem;border-top:1px solid var(--line);
- color:var(--mut);font-size:.875rem}
-</style></head><body><div class="wrap">
-<header><h1>Burnrate</h1><p class="sub">Claude usage and spend for iPhone, iPad, Mac and Apple Watch</p>
-<nav><a href="index.html" aria-current="page">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav></header>
+<title>Burnrate — Support and Legal</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:48px 20px 96px;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#141b29;background:#f7f9fd}
+main{max-width:760px;margin:0 auto}h1{font-size:30px;line-height:1.2;margin:0 0 8px}
+h2{font-size:21px;margin:40px 0 12px;padding-top:8px;border-top:1px solid #dbe4f2}
+p{margin:0 0 14px}ul{margin:0 0 16px;padding-left:24px}li{margin:0 0 7px}
+hr{border:0;border-top:1px solid #dbe4f2;margin:28px 0}a{color:#255df0}strong{font-weight:650}
+.meta{color:#5a667a;font-size:14px;margin-bottom:28px}
+.lead{border-left:3px solid #255df0;padding:2px 0 2px 16px;margin:24px 0}
+.docs{list-style:none;padding:0;margin:0 0 8px}
+.docs li{margin:0 0 10px}
+.docs a{font-size:17px;font-weight:650}
+@media (prefers-color-scheme:dark){body{background:#0f131b;color:#e5ebf5}h2{border-color:#232c3d}
+hr{border-color:#232c3d}a{color:#6ba4ff}.meta{color:#8f9bb0}.lead{border-color:#6ba4ff}}</style>
+</head>
+<body>
+<main>
+<h1>Burnrate</h1>
+<p><strong>AI coding usage and quota monitor for iPhone, iPad, Mac, Apple Watch and widgets</strong></p>
+<div class="lead">
+<p>Burnrate has no accounts of its own and stores none of your usage data on developer servers. It reads quota snapshots from your own connected AI coding accounts and, on Mac, from local CLI log folders you explicitly authorize on your computer. We never see any of it — which also means we cannot recover it for you.</p>
+</div>
+<hr>
+
 <h2>Support</h2>
-<p>Something not working, or a question the app does not answer? Write to us. One person reads every message, and you will get a reply.</p>
+<p>Questions, bugs, feature requests and complaints:</p>
 <p><a href="mailto:antonr8.apps@outlook.com">antonr8.apps@outlook.com</a></p>
-<p>To help us reproduce a problem, include your app version, your iOS, macOS or watchOS version, your device model, and what you did just before it appeared.</p>
+<p>We reply within a few working days, and within 30 days at the latest. Write in English or Russian.</p>
+<p>To help us reproduce a problem, include your app version, iOS (and macOS or watchOS) version, device model, and what you did just before it appeared.</p>
 
 <h2>Common questions</h2>
-<h3>Where do the figures come from?</h3>
-<p>Limit percentages come from your own claude.ai account, read with the session you sign in to inside the App. On Mac, money amounts are computed from the log files Claude Code writes on your computer, using a built-in price table. Both are informational: Anthropic's own account pages are the authority on your limits and your bill.</p>
-<h3>My iPhone or Apple Watch shows old numbers</h3>
-<p>Figures gathered on your Mac reach your other devices through your own private iCloud storage. Check that the Mac is awake and online, and that iCloud is on for the App on both devices.</p>
-<h3>Is Burnrate made by Anthropic?</h3>
-<p>No. Burnrate is an independent app, not affiliated with or endorsed by Anthropic.</p>
-<h3>Where is my data kept?</h3>
-<p>On your devices and in your own private iCloud storage. We run no servers and never receive it. See the <a href="privacy.html">Privacy Policy</a> for the details.</p>
+<p><strong>The app shows no figures at all.</strong> Burnrate needs a data source. Either sign in to your supported web session inside the app, or run the companion Burnrate Mac app, which reads your local CLI logs and quota snapshots and syncs them to your other devices through your personal iCloud. Without either, you can still explore the interface using Demo Preview.</p>
+<p><strong>My iPhone shows older numbers than my Mac.</strong> Figures travel between your devices through your private iCloud database. If the Mac is asleep or offline, the iPhone keeps showing the last snapshot it received. Every screen that can be stale says when it was taken.</p>
+<p><strong>Estimated spend amounts do not match my provider bill.</strong> They are not meant to be a bill. Estimated spend is computed locally on your Mac from CLI log files using a built-in price table, which can differ from your provider's actual pricing. Your provider's own billing pages are always the authority.</p>
+<p><strong>The Mac app shows no local spend.</strong> Reading local CLI logs requires you to select the log folder yourself in the standard macOS folder picker in Settings. macOS App Sandbox grants no access otherwise.</p>
+<p><strong>Widgets are blank or stale.</strong> Widgets read the latest snapshot from the shared container and sync from your private iCloud database when due. Open the app once and check that iCloud is enabled for Burnrate. Widget refresh timing is scheduled by iOS and watchOS.</p>
+<p><strong>Notifications do not arrive.</strong> Check <strong>Settings → Notifications → Burnrate</strong>, and verify Focus is not suppressing them. Threshold alerts are evaluated on your Mac and synced via your private iCloud database; time-based session alerts are scheduled directly on your iPhone.</p>
+<p><strong>The Live Activity shows old numbers.</strong> Live Activities are updated from your Mac via Apple Push Notification service. If your Mac is offline or asleep, the card indicates when the last reading was captured.</p>
 
 <h2>Purchases and refunds</h2>
-<p><strong>I bought the unlock but it is not showing.</strong> Make sure the device is signed in to the Apple Account that made the purchase.</p>
-<p>Refunds are handled by Apple at <a href="https://reportaproblem.apple.com" rel="noopener">reportaproblem.apple.com</a>, not by us.</p>
+<p>Burnrate offers optional, one-time Universal Purchase packs (Core Pack and Multi-Pool Pack) that unlock 3D animated widgets, Live Activities, and extended efficiency analytics across iPhone, iPad, Mac, and Apple Watch. They are sold by Apple through the App Store, are not subscriptions, and never auto-renew.</p>
+<p>Refunds are handled by Apple at <a href="https://reportaproblem.apple.com" rel="noopener">reportaproblem.apple.com</a>, not by us. To restore an existing purchase on another device, tap <strong>Restore purchases</strong> in Settings.</p>
+
+<h2>Independent utility</h2>
+<p>Burnrate is an independent utility. It is not created by, endorsed by, sponsored by, or affiliated with any third-party AI platform or service provider. All third-party product names and trademarks remain the property of their respective owners. Third-party web interfaces and local CLI log formats may change at any time outside our control.</p>
 
 <h2>Legal</h2>
-<p><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a></p>
-<footer>Anton Razguliaev, Individual Entrepreneur · <a href="mailto:antonr8.apps@outlook.com">antonr8.apps@outlook.com</a><br>N. ZARYAN ST. BLD. 22A, YEREVAN 0051, Armenia · state reg. 286.1580989 · TIN 20286933</footer>
-</div></body></html>
+<ul class="docs">
+<li><a href="privacy.html">Privacy Policy</a></li>
+<li><a href="terms.html">Terms of Use</a></li>
+</ul>
+
+<h2>Developer</h2>
+<p><strong>Anton Razguliaev, Individual Entrepreneur</strong><br>Registered in the Republic of Armenia<br>State registration number: 286.1580989<br>Taxpayer ID (TIN): 20286933<br>N. ZARYAN ST. BLD. 22A, YEREVAN 0051, Armenia<br>Email: <a href="mailto:antonr8.apps@outlook.com">antonr8.apps@outlook.com</a></p>
+</main>
+</body>
+</html>
