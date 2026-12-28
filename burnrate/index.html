@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Burnrate: Usage for Claude (Mac, iPhone, iPad, Apple Watch)</title>
+<meta name="description" content="Track Claude Code 5-hour session limits, weekly cap, and reset countdown in your Mac menu bar, iPhone/iPad widgets, Dynamic Island, and Apple Watch. Free core, no login, no subscriptions.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Burnrate: Usage for Claude">
+<meta property="og:description" content="5-hour session, weekly cap, and reset countdown in your Mac menu bar, iPhone widgets, Dynamic Island, and Apple Watch. Free core, zero logins.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Burnrate: Usage for Claude">
+<meta name="twitter:description" content="Track Claude Code 5-hour session and weekly limits across Mac, iPhone, iPad, and Apple Watch.">
+<meta name="theme-color" content="#e4edf9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1424" media="(prefers-color-scheme: dark)">
+<style>
+  :root {
+    --bg: #e4edf9;
+    --panel: rgba(255, 255, 255, 0.76);
+    --panel-border: rgba(255, 255, 255, 0.85);
+    --fg: #141720;
+    --muted: #52576b;
+    --faint: #676d82;
+    --line: rgba(20, 23, 32, 0.09);
+    --chip: rgba(20, 23, 32, 0.05);
+    --accent: #0a6cff;
+    --accent-hover: #0654cc;
+    --surface: #ffffff;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e1424;
+      --panel: rgba(20, 27, 44, 0.78);
+      --panel-border: rgba(255, 255, 255, 0.12);
+      --fg: #f2f4f8;
+      --muted: #a8b0c0;
+      --faint: #8e97aa;
+      --line: rgba(255, 255, 255, 0.11);
+      --chip: rgba(255, 255, 255, 0.07);
+      --accent: #4f95ff;
+      --accent-hover: #70aaff;
+      --surface: rgba(255, 255, 255, 0.08);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    -webkit-font-smoothing: antialiased;
+    padding: 28px 16px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(70vw 60vw at 10% 5%, rgba(185, 210, 242, 0.55), transparent 70%),
+      radial-gradient(65vw 55vw at 92% 15%, rgba(235, 198, 175, 0.42), transparent 70%),
+      var(--bg);
+  }
+  @media (prefers-color-scheme: dark) {
+    body::before {
+      background:
+        radial-gradient(70vw 60vw at 10% 5%, rgba(30, 58, 110, 0.45), transparent 70%),
+        radial-gradient(65vw 55vw at 92% 15%, rgba(120, 62, 34, 0.28), transparent 70%),
+        var(--bg);
+    }
+  }
+  main {
+    width: 100%;
+    max-width: 660px;
+    background: var(--panel);
+    backdrop-filter: blur(28px) saturate(180%);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    border: 1px solid var(--panel-border);
+    border-radius: 24px;
+    padding: 32px 28px 26px;
+    box-shadow: 0 24px 64px -30px rgba(14, 20, 36, 0.35);
+  }
+  .top {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .icon {
+    width: 68px;
+    height: 68px;
+    border-radius: 18px;
+    flex: none;
+    display: block;
+    box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.35);
+  }
+  h1 {
+    margin: 0;
+    font-size: 28px;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    font-weight: 760;
+  }
+  .platforms {
+    margin: 5px 0 0;
+    font-size: 13.5px;
+    color: var(--faint);
+    font-weight: 500;
+  }
+  .lead {
+    margin: 18px 0 0;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 18px 0 0;
+  }
+  .pill {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: var(--chip);
+    border: 1px solid var(--line);
+    color: var(--fg);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 22px 0 0;
+  }
+  .btn-primary, .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    padding: 0 22px;
+    border-radius: 12px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 150ms ease-out, background 150ms ease-out, border-color 150ms ease-out;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #ffffff;
+    border: 0;
+    box-shadow: 0 10px 22px -10px rgba(10, 108, 255, 0.65);
+    flex: 1 1 230px;
+  }
+  .btn-primary:hover { background: var(--accent-hover); }
+  .btn-secondary {
+    background: var(--surface);
+    color: var(--fg);
+    border: 1px solid var(--line);
+    flex: 1 1 200px;
+  }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-primary:active, .btn-secondary:active { transform: scale(0.98); }
+  .hint {
+    margin: 12px 0 0;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--faint);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 24px 0 0;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+  }
+  .box {
+    padding: 14px;
+    border-radius: 14px;
+    background: var(--chip);
+    border: 1px solid var(--line);
+  }
+  .box strong {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 5px;
+  }
+  .box p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 18px;
+    margin: 24px 0 0;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--faint);
+  }
+  footer a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  footer a:hover { text-decoration: underline; }
+  .links { display: flex; flex-wrap: wrap; gap: 14px; }
+  @media (max-width: 620px) {
+    main { padding: 24px 18px 20px; border-radius: 20px; }
+    h1 { font-size: 24px; }
+    .grid { grid-template-columns: 1fr; }
+    .actions { flex-direction: column; }
+    .btn-primary, .btn-secondary { width: 100%; flex: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <img class="icon" src="../media/373cf49e-02d6-411a-87fd-0083919ea2e2.png" width="68" height="68" alt="Burnrate app icon">
+    <div>
+      <h1>Burnrate: Usage for Claude</h1>
+      <p class="platforms">Mac · iPhone · iPad · Apple Watch</p>
+    </div>
+  </div>
+
+  <p class="lead">
+    See your 5-hour Claude Code session %, weekly limit, and reset countdown before you hit the wall mid-task.
+    Lives in your Mac menu bar and syncs to your iPhone, iPad, Dynamic Island, and Apple Watch through personal iCloud.
+  </p>
+
+  <div class="pills">
+    <span class="pill">Free core meter &amp; alerts</span>
+    <span class="pill">No accounts or logins</span>
+    <span class="pill">One-time Pro (no subscription)</span>
+  </div>
+
+  <div class="actions">
+    <a class="btn-primary" href="https://apps.apple.com/app/id6814501061" rel="noopener">Download on the App Store</a>
+    <button class="btn-secondary" type="button" id="copy-link">Copy link for your Mac</button>
+  </div>
+
+  <p class="hint" id="device-hint">
+    Reading on a phone or non-Mac browser? Copy the App Store link or open it on your Mac (macOS 15+ / iOS 18+) under the same Apple ID for live iCloud sync.
+  </p>
+
+  <div class="grid">
+    <div class="box">
+      <strong>Mac Menu Bar</strong>
+      <p>Live session percentage in the top bar. One click shows weekly cap, per-model limits, and reset timer.</p>
+    </div>
+    <div class="box">
+      <strong>Widgets &amp; Watch</strong>
+      <p>Home Screen and Lock Screen widgets, Dynamic Island Live Activity, and five Apple Watch complications.</p>
+    </div>
+    <div class="box">
+      <strong>50% / 80% Alerts</strong>
+      <p>Get notified before a session runs out, when an hour is left, or the moment a fresh window resets.</p>
+    </div>
+  </div>
+
+  <footer>
+    <a href="../">Built by Anton Razguliaev · View Portfolio &rarr;</a>
+    <div class="links">
+      <a href="../legal/burnrate/">Support</a>
+      <a href="../legal/burnrate/privacy.html">Privacy</a>
+      <a href="../legal/burnrate/terms.html">Terms</a>
+    </div>
+  </footer>
+</main>
+<script>
+  (function () {
+    var url = "https://apps.apple.com/app/id6814501061";
+    var btn = document.getElementById("copy-link");
+    var hint = document.getElementById("device-hint");
+    var ua = navigator.userAgent || "";
+    if (/Android/i.test(ua)) {
+      hint.textContent = "On Android? Copy the App Store link above and open it on your MacBook to install Burnrate from the Mac App Store.";
+    } else if (/iPhone|iPad/i.test(ua)) {
+      hint.textContent = "Installing on iPhone first? Grab Burnrate on your Mac too (same Apple ID) so your Claude Code session syncs automatically via iCloud.";
+    }
+    btn.addEventListener("click", function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () {
+          btn.textContent = "Copied App Store link!";
+          setTimeout(function () { btn.textContent = "Copy link for your Mac"; }, 2200);
+        });
+      } else {
+        window.prompt("Copy this App Store link:", url);
+      }
+    });
+  })();
+</script>
+</body>
+</html>
