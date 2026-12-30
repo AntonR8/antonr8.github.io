@@ -22,7 +22,7 @@ hr{border-color:#22333c}a{color:#4fd1cf}nav.docnav{border-color:#22333c}th,td{bo
 <main>
 <h1>Privacy Policy</h1>
 <p><strong>Rubrika — content plan calendar for iPhone, iPad and Mac</strong></p>
-<p>Effective date: 3 August 2026<br>Last updated: 27 December 2026</p>
+<p>Effective date: 3 August 2026<br>Last updated: 30 December 2026</p>
 <hr>
 <h2>Short version</h2>
 <p>Your content plan — projects, posts, texts and photos — lives on your device and, if iCloud sync is on, in <strong>your own private iCloud</strong>, which we cannot read.</p>
@@ -73,10 +73,10 @@ hr{border-color:#22333c}a{color:#4fd1cf}nav.docnav{border-color:#22333c}th,td{bo
 <h2>9. Rubrika account (optional)</h2>
 <p>You don&#x27;t need a Rubrika account to plan posts or sync through iCloud. It is needed only for a link page (section 10) and for connecting AI assistants (section 11). You can create one with Apple, Facebook or, where available, Google.</p>
 <p>Our server stores:</p>
-<ul><li>a <strong>random account identifier</strong> and the date it was created;</li><li>the <strong>identifier of your sign-in</strong> that Apple, Google or Facebook gives us for this App, and which of them you used;</li><li><strong>sign-in sessions</strong>, as one-way hashes, for up to 180 days.</li></ul>
+<ul><li>a <strong>random account identifier</strong> and the date it was created;</li><li>the <strong>identifier of your sign-in</strong> that Apple, Google or Facebook gives us for this App, and which of them you used;</li><li>if you sign in with Apple, an <strong>Apple token</strong>, encrypted. We use it only to revoke Rubrika&#x27;s access to Sign in with Apple when you delete the account, and it is deleted together with the account;</li><li><strong>sign-in sessions</strong>, as one-way hashes, for up to 180 days.</li></ul>
 <p>We do not ask these providers for your email address, and we do not store your name, email address or phone number. Facebook sign-in uses the basic &quot;public profile&quot; permission; our server takes only your user identifier from it.</p>
 <p><strong>IP address.</strong> To protect sign-in from abuse, the server counts requests per IP address. These counters are used for one minute and deleted within about an hour. Request logging is switched off on our server. Cloudflare, which hosts it, processes IP addresses to deliver and protect the traffic under its own <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">privacy policy</a>.</p>
-<p><strong>How to delete it:</strong> in the App, open Settings → Rubrika account → &quot;Delete Rubrika account&quot;. This removes from our server the account, all linked sign-ins and sessions, link pages with their statistics, and everything stored for AI assistants. Your projects and posts in iCloud stay.</p>
+<p><strong>How to delete it:</strong> in the App, open Settings → Rubrika account → &quot;Delete Rubrika account&quot;. This removes from our server the account, all linked sign-ins and sessions, link pages with their statistics, and everything stored for AI assistants. If you signed in with Apple, our server also asks Apple to revoke that sign-in. Your projects and posts in iCloud stay.</p>
 <h2>10. Link page (optional)</h2>
 <p>If you publish a link page, our server stores what you enter for it — the page address, title, description, emoji, theme, language and links — together with your account identifier and the project&#x27;s identifier. <strong>The page is public:</strong> anyone with the address can see it, so include only what you want to be public.</p>
 <p>We count page views and link clicks as daily totals. We do not store visitors&#x27; IP addresses or identifiers, and the page sets no cookies. You can delete the page in the App at any time; its statistics are deleted with it.</p>
@@ -117,7 +117,7 @@ hr{border-color:#22333c}a{color:#4fd1cf}nav.docnav{border-color:#22333c}th,td{bo
 <h2>20. International transfers</h2>
 <p>TelemetryDeck processes data in the European Union. Our server&#x27;s database is located in Western Europe; Cloudflare, a US company with a worldwide network, may process requests in other countries under the Standard Contractual Clauses. Adapty may process data in the United States; such transfers are protected by the European Commission&#x27;s Standard Contractual Clauses. iCloud, payments and speech recognition are handled by Apple under its own safeguards. AI providers and assistants you choose to connect, Meta, Google, Telegram and Refetcher may process data in other countries under their own terms.</p>
 <h2>21. Security</h2>
-<p>Your content is protected by your device&#x27;s encryption and sandboxing and, when synced, by Apple&#x27;s iCloud security. Keep a passcode or biometric lock enabled — that is the single most effective protection for your content plan. If you use a Rubrika account, connections to our server are encrypted, the database is encrypted at rest by Cloudflare, session and access keys are stored there only as one-way hashes, and images from AI chats are additionally encrypted. If you don&#x27;t use these features, our server holds none of your content.</p>
+<p>Your content is protected by your device&#x27;s encryption and sandboxing and, when synced, by Apple&#x27;s iCloud security. Keep a passcode or biometric lock enabled — that is the single most effective protection for your content plan. If you use a Rubrika account, connections to our server are encrypted, the database is encrypted at rest by Cloudflare, session and access keys are stored there only as one-way hashes, and images from AI chats and the Apple token (section 9) are additionally encrypted. If you don&#x27;t use these features, our server holds none of your content.</p>
 <h2>22. Changes to this policy</h2>
 <p>We may update this policy. When we do, we will change the &quot;Last updated&quot; date and publish the new version at the same address. If a change is significant, we will say so clearly in the App.</p>
 <h2>23. Contact</h2>
